@@ -1,0 +1,281 @@
+/* Colours and fonts are set per theme in js/themes.js */
+:root {
+  --ink: #4a3527;
+  --soft-ink: #7d6250;
+  --paper: #fffaf0;
+  --accent: #b5523b;
+  --accent-ink: #fffaf0;
+  --page: #efe2cb;
+  --title-font: "Caveat", cursive;
+  --body-font: "Patrick Hand", cursive;
+  --radius: 14px;
+  --top: calc(env(safe-area-inset-top, 0px) + 62px);
+  --bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--body-font);
+  font-size: 20px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+[hidden] { display: none !important; }
+
+#bg, #fx { position: fixed; inset: 0; width: 100%; height: 100%; }
+#fx { pointer-events: none; z-index: 5; }
+
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--top) 16px var(--bottom);
+  animation: fade-in .35s ease both;
+}
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+button {
+  font: inherit;
+  font-size: 21px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  min-height: 54px;
+  padding: 8px 24px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgb(0 0 0 / .18);
+  touch-action: manipulation;
+}
+button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 rgb(0 0 0 / .18); }
+button:disabled { opacity: .6; cursor: default; }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button.link {
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  border: 0;
+  box-shadow: none;
+  font-size: 18px;
+  color: var(--soft-ink);
+  min-height: 46px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+h1 {
+  font-family: var(--title-font);
+  font-weight: inherit;
+  font-size: clamp(52px, 15vw, 92px);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+/* ---------- cards ---------- */
+.card {
+  position: relative;
+  width: min(100%, 460px);
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: 0 14px 36px rgb(0 0 0 / .24);
+  text-align: center;
+  padding: 40px 26px;
+}
+.start-card { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.start-card h1 { color: var(--accent); }
+.subtitle { color: var(--soft-ink); font-size: 24px; }
+.subtitle:empty { display: none; }
+#start-button { margin-top: 14px; min-width: 200px; min-height: 62px; font-size: 24px; }
+
+#message { cursor: pointer; }
+.message-card { padding: 54px 28px 26px; max-height: 100%; display: flex; flex-direction: column; gap: 28px; }
+#message-text {
+  font-size: clamp(25px, 7vw, 33px);
+  line-height: 1.35;
+  white-space: pre-line;
+  overflow-y: auto;
+  text-wrap: balance;
+}
+.continue { font-size: 17px; color: var(--soft-ink); animation: breathe 2.4s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: .35; } }
+
+/* theme flourishes */
+[data-theme="scrapbook"] .card { transform: rotate(-1.2deg); border-radius: 4px; }
+[data-theme="scrapbook"] .card::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 130px;
+  height: 32px;
+  transform: translateX(-50%) rotate(3deg);
+  background: repeating-linear-gradient(45deg, rgb(214 138 108 / .8) 0 9px, rgb(232 175 146 / .8) 9px 18px);
+}
+[data-theme="valentine"] .card { border-radius: 28px; outline: 2px solid #e8a0b0; outline-offset: -10px; }
+[data-theme="valentine"] .card::before {
+  content: "♥";
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 52px;
+  color: var(--accent);
+}
+[data-theme="christmas"] .card { border: 4px double #c9a14a; }
+[data-theme="christmas"] .card::before {
+  content: "✦";
+  position: absolute;
+  top: -27px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 44px;
+  color: #e6bd57;
+  text-shadow: 0 0 12px #ffe9a8;
+}
+[data-theme="ocean"] .card { border-radius: 3px; border: 3px solid var(--ink); outline: 1px solid var(--ink); outline-offset: -10px; }
+[data-theme="ocean"] .card::before {
+  content: "";
+  position: absolute;
+  top: -24px;
+  right: 18px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #c8452d;
+}
+
+/* ---------- game ---------- */
+#stage { flex: 1; min-height: 0; width: 100%; max-width: 900px; position: relative; }
+#play { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: pointer; }
+#controls { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 10px; width: 100%; }
+.main-row { position: relative; display: flex; gap: 14px; justify-content: center; align-items: center; width: min(100%, 440px); height: 62px; }
+.main-row button { flex: 1; height: 58px; }
+#hint {
+  position: absolute;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  border-radius: 99px;
+  padding: 8px 24px;
+  pointer-events: none;
+  visibility: hidden;
+}
+#controls[data-state="drift"] #hint { visibility: visible; }
+#controls:not([data-state="result"]) #retry,
+#controls:not([data-state="result"]) #keep { visibility: hidden; }
+
+/* ---------- end ---------- */
+#collage-wrap { flex: 1; min-height: 0; width: 100%; position: relative; }
+#collage {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: 100%;
+  max-height: 100%;
+  box-shadow: 0 12px 34px rgb(0 0 0 / .3);
+}
+#end-controls { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 12px; width: 100%; transition: opacity .6s; }
+#end-controls.waiting { opacity: 0; pointer-events: none; }
+#download { width: min(100%, 300px); }
+
+/* ---------- top bar + style switcher ---------- */
+#topbar {
+  position: fixed;
+  z-index: 8;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+button.icon {
+  pointer-events: auto;
+  width: 46px;
+  min-height: 46px;
+  padding: 10px;
+  border-radius: 50%;
+  border-width: 1px;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  display: grid;
+  place-items: center;
+}
+.icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#mute .off { display: none; }
+#mute[aria-pressed="true"] .off { display: inline; }
+#mute[aria-pressed="true"] .on { display: none; }
+
+.theme-row { display: flex; gap: 8px; justify-content: center; }
+.theme-row button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 4px;
+  width: 80px;
+  min-height: 64px;
+  font-size: 14px;
+  line-height: 1.1;
+  border-width: 2px;
+  border-color: transparent;
+}
+.theme-row button[aria-pressed="true"] { border-color: var(--accent); }
+.swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .25); }
+
+#theme-menu {
+  position: fixed;
+  z-index: 9;
+  top: calc(var(--top) - 2px);
+  left: 10px;
+  padding: 8px;
+  gap: 4px;
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 28px rgb(0 0 0 / .3);
+  animation: fade-in .15s ease both;
+}
+#theme-menu button { width: 76px; box-shadow: none; }
+
+/* ---------- save-by-long-press overlay ---------- */
+#saver {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgb(20 14 12 / .93);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+  text-align: center;
+}
+#saver img {
+  max-width: 100%;
+  min-height: 0;
+  flex: 0 1 auto;
+  object-fit: contain;
+  -webkit-touch-callout: default;
+  -webkit-user-select: auto;
+  user-select: auto;
+}
+
+@media (max-height: 640px) {
+  .theme-row .swatch { display: none; }
+  #end-controls .theme-row button { min-height: 44px; }
+  h1 { font-size: clamp(44px, 12vw, 70px); }
+}

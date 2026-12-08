@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shape check</title>
+<style>
+  body { margin: 0; background: #333; color: #eee; font: 14px system-ui, sans-serif; text-align: center; }
+  canvas { max-width: 96vw; max-height: 92vh; background: #fff; margin-top: 8px; }
+</style>
+</head>
+<body>
+<p>Numbers = fill order. After editing shapes.json (or running <code>npm run shapes</code>), reload.</p>
+<canvas id="c"></canvas>
+<script>
+fetch('shapes.json').then(r => r.json()).then(shapes => {
+  const c = document.getElementById('c');
+  c.width = shapes.width;
+  c.height = shapes.height;
+  const ctx = c.getContext('2d');
+  // title zone
+  ctx.fillStyle = '#eee';
+  ctx.fillRect(0, 0, c.width, 470);
+  ctx.fillStyle = '#999';
+  ctx.font = '60px system-ui';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('title area', c.width / 2, 240);
+  shapes.pieces.forEach((p, i) => {
+    const path = new Path2D(p.d);
+    ctx.fillStyle = `hsl(${(i * 137) % 360} 65% 75%)`;
+    ctx.fill(path);
+    ctx.strokeStyle = '#222';
+    ctx.lineWidth = 4;
+    ctx.stroke(path);
+    ctx.fillStyle = '#222';
+    ctx.font = 'bold 90px system-ui';
+    ctx.fillText(i + 1, p.label[0], p.label[1]);
+  });
+});
+</script>
+</body>
+</html>
